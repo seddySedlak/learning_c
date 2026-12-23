@@ -50,8 +50,8 @@ long file_size(const char *path) {
         return -1;
     }
 
-    fseek(file, 0, SEEK_END); 
-    long pos = ftell(file); // ftell vrati treba 0
+    fseek(file, 0, SEEK_END); // do kurzor na konec
+    long pos = ftell(file); // vraci pozici kurzoru (fseek)
     // rewind(file); zalozka
 
     fclose(file);
