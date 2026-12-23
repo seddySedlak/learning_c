@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
 
 
@@ -59,6 +60,29 @@ long file_size(const char *path) {
     return pos;
 }
 
+uint8_t *load_file(const char *path, size_t *size) {
+    long length = file_size(path);
+
+    if (length < 0) {
+        return NULL;
+    }
+
+    uint8_t *data = malloc(length);
+
+    if (data == NULL) {
+        return NULL;
+    }
+
+    if(!read_header(path, data, length)) {
+        free(data);
+        return NULL;
+    }
+
+    *size = length;
+
+    return data;
+}
+
 int main(void) {
     // pro cteni
     // uint8_t header[54];
@@ -82,10 +106,24 @@ int main(void) {
     // printf("%c %d\n", back[0], back[5]);
     // printf("%d\n", write_file("neni/vystup.bin", data, 6));
 
+
     // velikost souboru
-    printf("%ld\n", file_size("vystup.bin"));
-    printf("%ld\n", file_size("test.bmp"));
-    printf("%ld\n", file_size("neexistuje.bin"));
-    printf("%ld\n", file_size("prazdny.bin"));
+    // printf("%ld\n", file_size("vystup.bin"));
+    // printf("%ld\n", file_size("test.bmp"));
+    // printf("%ld\n", file_size("neexistuje.bin"));
+    // printf("%ld\n", file_size("prazdny.bin"));
+
+
+    // nacteni souboru
+    size_t size = 0;
+    uint8_t *data = load_file("vystup.bin", &size);
+
+    if (data == NULL) {
+        return 1;
+    }
+
+    printf("%zu %c %d\n", size, data[0], data[5]);   /* 6 A 255 */
+    free(data);
+
     return 0;
 }
